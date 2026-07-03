@@ -1,0 +1,192 @@
+{
+  "primary_product_id": "pt_isim",
+  "products": [
+    {
+      "id": "pt_isim",
+      "name": "PT ISIM",
+      "vendor": "Positive Technologies",
+      "category": "Industrial cybersecurity / OT security monitoring",
+      "positioning": "Решение для мониторинга промышленной инфраструктуры, выявления инцидентов ИБ в АСУ ТП и поддержки процессов реагирования в средах с повышенными требованиями к безопасности.",
+      "strengths": [
+        "Фокус на промышленных сетях и сценариях АСУ ТП.",
+        "Потенциальная синергия с экосистемой Positive Technologies и SOC-процессами.",
+        "Понятное позиционирование для российских заказчиков с требованиями к КИИ и локальной поддержке.",
+        "Удобная база для конкурентного нарратива вокруг visibility, incident management и регуляторной применимости."
+      ],
+      "watch_points": [
+        "поддерживаемые промышленные протоколы",
+        "качество пассивного обнаружения активов",
+        "готовые правила обнаружения",
+        "интеграции с SIEM/SOAR",
+        "отраслевые кейсы внедрения"
+      ],
+      "sources": [
+        "https://www.ptsecurity.com/ru-ru/products/isim/",
+        "https://www.ptsecurity.com/ru-ru/research/",
+        "https://www.ptsecurity.com/ru-ru/about/news/"
+      ],
+      "signals": [
+        "OT",
+        "ICS",
+        "АСУ ТП",
+        "КИИ",
+        "incident",
+        "monitoring",
+        "SIEM",
+        "SOC",
+        "integration"
+      ]
+    },
+    {
+      "id": "kaspersky_kics",
+      "name": "Kaspersky Industrial CyberSecurity",
+      "vendor": "Kaspersky",
+      "category": "Industrial cybersecurity platform",
+      "positioning": "Платформа промышленной кибербезопасности с акцентом на защиту промышленных конечных точек, сетевой мониторинг и сервисные компоненты для промышленных предприятий.",
+      "strengths": [
+        "Сильная узнаваемость бренда в endpoint/security.",
+        "Широкая линейка промышленной кибербезопасности.",
+        "Подходит для обсуждения комплексной защиты технологической среды."
+      ],
+      "watch_points": [
+        "состав модулей в конкретном предложении",
+        "глубина incident management",
+        "стоимость полного покрытия",
+        "совместимость с инфраструктурой заказчика"
+      ],
+      "sources": [
+        "https://www.kaspersky.com/enterprise-security/industrial",
+        "https://www.kaspersky.ru/enterprise-security/industrial"
+      ],
+      "signals": [
+        "industrial",
+        "OT",
+        "endpoint",
+        "network",
+        "monitoring",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "nozomi_guardian",
+      "name": "Nozomi Networks Guardian",
+      "vendor": "Nozomi Networks",
+      "category": "OT/IoT network visibility and threat detection",
+      "positioning": "Платформа для видимости активов, мониторинга OT/IoT-сетей и обнаружения угроз в промышленных и критически важных средах.",
+      "strengths": [
+        "Сильное международное позиционирование в OT visibility.",
+        "Фокус на пассивном мониторинге сети и обнаружении аномалий.",
+        "Часто рассматривается в shortlist глобальных OT security проектов."
+      ],
+      "watch_points": [
+        "локальная поддержка и применимость в РФ",
+        "интеграции с российскими SOC/SIEM",
+        "регуляторные и санкционные ограничения",
+        "стоимость масштабирования"
+      ],
+      "sources": [
+        "https://www.nozominetworks.com/products/guardian",
+        "https://www.nozominetworks.com/resources"
+      ],
+      "signals": [
+        "OT",
+        "IoT",
+        "asset visibility",
+        "threat detection",
+        "network",
+        "anomaly"
+      ]
+    },
+    {
+      "id": "claroty_xdome",
+      "name": "Claroty xDome",
+      "vendor": "Claroty",
+      "category": "Cyber-physical systems protection platform",
+      "positioning": "Платформа защиты киберфизических систем с видимостью активов, управлением рисками, обнаружением угроз и сегментацией для OT, IoT и смежных сред.",
+      "strengths": [
+        "Сильный глобальный фокус на CPS/OT/IoT.",
+        "Хорошо ложится на разговоры о risk exposure management.",
+        "Заметная экосистема интеграций с enterprise security."
+      ],
+      "watch_points": [
+        "релевантность для локального рынка",
+        "наличие нужных протоколов и коннекторов",
+        "условия внедрения и сопровождения",
+        "сравнение depth of detection с PT ISIM"
+      ],
+      "sources": [
+        "https://claroty.com/products/xdome",
+        "https://claroty.com/resources"
+      ],
+      "signals": [
+        "CPS",
+        "OT",
+        "IoT",
+        "risk",
+        "exposure",
+        "integration",
+        "platform"
+      ]
+    },
+    {
+      "id": "dragos_platform",
+      "name": "Dragos Platform",
+      "vendor": "Dragos",
+      "category": "Industrial cybersecurity platform",
+      "positioning": "Платформа промышленной кибербезопасности с акцентом на asset visibility, обнаружение угроз, экспертизу OT-угроз и сервисы для критической инфраструктуры.",
+      "strengths": [
+        "Сильная экспертиза в OT threat intelligence.",
+        "Глобальный бренд в индустриальной кибербезопасности.",
+        "Хороший ориентир для сравнения зрелости detection content и аналитики угроз."
+      ],
+      "watch_points": [
+        "доступность в конкретном регионе",
+        "стоимость владения",
+        "зависимость от сервисной экспертизы",
+        "локальная применимость threat intelligence"
+      ],
+      "sources": [
+        "https://www.dragos.com/platform/",
+        "https://www.dragos.com/resources/"
+      ],
+      "signals": [
+        "industrial",
+        "OT",
+        "threat intelligence",
+        "incident response",
+        "asset visibility",
+        "platform"
+      ]
+    },
+    {
+      "id": "forescout_eyeinspect",
+      "name": "Forescout eyeInspect",
+      "vendor": "Forescout",
+      "category": "OT network monitoring and asset intelligence",
+      "positioning": "Решение для видимости и мониторинга промышленных сетей, инвентаризации активов и обнаружения рисков в OT-сегментах.",
+      "strengths": [
+        "Сильная связка с NAC/device visibility подходом Forescout.",
+        "Полезно для сравнений, где заказчик смотрит на единый inventory across IT/OT.",
+        "Может быть конкурентом в задачах asset visibility и risk monitoring."
+      ],
+      "watch_points": [
+        "границы функциональности incident management",
+        "покрытие промышленных протоколов",
+        "интеграции с существующим SOC",
+        "стоимость и архитектура сенсоров"
+      ],
+      "sources": [
+        "https://www.forescout.com/products/eyeinspect/",
+        "https://www.forescout.com/resources/"
+      ],
+      "signals": [
+        "OT",
+        "device visibility",
+        "asset",
+        "network",
+        "risk",
+        "integration"
+      ]
+    }
+  ]
+}

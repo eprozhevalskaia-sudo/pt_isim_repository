@@ -1,0 +1,424 @@
+{
+  "sections": [
+    {
+      "id": 1,
+      "section": "Конкуренты",
+      "goal": "Релизы, позиционирование, сделки, M&A",
+      "keywords_en": [
+        "Claroty",
+        "Dragos",
+        "Nozomi Networks",
+        "Armis OT",
+        "Forescout OT",
+        "Tenable OT Security",
+        "Microsoft Defender for IoT",
+        "TXOne Networks",
+        "Fortinet OT Security",
+        "Palo Alto OT Security",
+        "Cisco Industrial Security"
+      ],
+      "keywords_ru": [
+        "Kaspersky Industrial CyberSecurity",
+        "KICS",
+        "Ростелеком-Солар АСУ ТП",
+        "Код Безопасности АСУ ТП",
+        "InfoTeCS АСУ ТП",
+        "отечественные СЗИ КИИ"
+      ]
+    },
+    {
+      "id": 2,
+      "section": "Продуктовые категории",
+      "goal": "Развитие классов решений",
+      "keywords_en": [
+        "OT Security",
+        "ICS Security",
+        "Industrial Cybersecurity",
+        "OT Cybersecurity",
+        "OT NDR",
+        "OT EDR",
+        "OT XDR",
+        "Industrial SIEM",
+        "OT SOC",
+        "Industrial Asset Management",
+        "OT Vulnerability Management",
+        "Industrial IDS",
+        "Industrial Antivirus"
+      ],
+      "keywords_ru": [
+        "Безопасность АСУ ТП",
+        "промышленный SIEM",
+        "промышленный EDR",
+        "промышленный XDR",
+        "мониторинг OT-сетей",
+        "управление активами АСУ ТП",
+        "СОВ для АСУ ТП",
+        "САВЗ для АСУ ТП",
+        "промышленный антивирус"
+      ]
+    },
+    {
+      "id": 3,
+      "section": "Атаки на технологический процесс",
+      "goal": "Воздействие на управление и техпроцесс",
+      "keywords_en": [
+        "Process Safety Attack",
+        "Process Control Attack",
+        "Setpoint Manipulation",
+        "PLC Logic Manipulation",
+        "SIS Attack",
+        "DCS Attack",
+        "HMI Attack",
+        "Engineering Workstation Attack",
+        "Physical Process Impact"
+      ],
+      "keywords_ru": [
+        "Атака на технологический процесс",
+        "манипуляция уставками",
+        "изменение логики ПЛК",
+        "подмена проекта SCADA",
+        "атака на DCS",
+        "атака на систему противоаварийной защиты"
+      ]
+    },
+    {
+      "id": 4,
+      "section": "Физические последствия кибератак",
+      "goal": "Кейсы с реальным ущербом",
+      "keywords_en": [
+        "Physical Impact",
+        "Physical Consequences",
+        "Cyber-Induced Physical Damage",
+        "Equipment Damage",
+        "Plant Shutdown",
+        "Production Disruption",
+        "Safety Incident"
+      ],
+      "keywords_ru": [
+        "Остановка производства из-за кибератаки",
+        "повреждение оборудования",
+        "технологическая авария вследствие кибератаки",
+        "нарушение производственного процесса"
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Инциденты и вредоносное ПО",
+      "goal": "Реальные атаки и кампании",
+      "keywords_en": [
+        "ICS Attack",
+        "SCADA Attack",
+        "PLC Attack",
+        "Industrial Malware",
+        "OT Ransomware",
+        "Critical Infrastructure Attack",
+        "Operational Technology Breach"
+      ],
+      "keywords_ru": [
+        "Атака на АСУ ТП",
+        "атака на SCADA",
+        "атака на ПЛК",
+        "шифровальщик в ОТ-сети",
+        "вредоносное ПО АСУ ТП"
+      ]
+    },
+    {
+      "id": 6,
+      "section": "Уязвимости и исследования",
+      "goal": "Новые техники атак",
+      "keywords_en": [
+        "OT Vulnerability",
+        "ICS Vulnerability",
+        "PLC Vulnerability",
+        "SCADA Vulnerability",
+        "Modbus Vulnerability",
+        "OPC UA Vulnerability",
+        "DNP3 Vulnerability",
+        "CVE PLC",
+        "CVE SCADA"
+      ],
+      "keywords_ru": [
+        "Уязвимости ПЛК",
+        "уязвимости SCADA",
+        "уязвимости АСУ ТП",
+        "уязвимости промышленных протоколов"
+      ]
+    },
+    {
+      "id": 7,
+      "section": "Регуляторика и стандарты",
+      "goal": "Требования и нормативы",
+      "keywords_en": [
+        "IEC 62443",
+        "IEC 61511 Security",
+        "NERC CIP",
+        "NIS2",
+        "OT Compliance",
+        "Critical Infrastructure Protection"
+      ],
+      "keywords_ru": [
+        "ФСТЭК АСУ ТП",
+        "Приказ 239 ФСТЭК",
+        "187-ФЗ КИИ",
+        "категорирование КИИ",
+        "ГосСОПКА",
+        "НКЦКИ"
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Отраслевые вертикали",
+      "goal": "Кейсы по сегментам промышленности",
+      "keywords_en": [
+        "Oil & Gas Cybersecurity",
+        "Power Grid Cybersecurity",
+        "Water Utility Cybersecurity",
+        "Chemical Plant Cybersecurity",
+        "Mining Cybersecurity",
+        "Manufacturing Cybersecurity"
+      ],
+      "keywords_ru": [
+        "Кибербезопасность нефтегаз",
+        "энергетика",
+        "металлургия",
+        "химическая промышленность",
+        "водоканал",
+        "горнодобывающая отрасль"
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Киберустойчивость производства",
+      "goal": "Новый язык бизнеса и ЛПР",
+      "keywords_en": [
+        "Operational Resilience",
+        "Industrial Resilience",
+        "Production Resilience",
+        "Production Continuity",
+        "Operational Continuity",
+        "Cyber Resilience"
+      ],
+      "keywords_ru": [
+        "Киберустойчивость производства",
+        "непрерывность производства",
+        "устойчивость технологического процесса"
+      ]
+    },
+    {
+      "id": 10,
+      "section": "IT/OT Convergence",
+      "goal": "Конвергенция IT и OT: цифровизация сближает два контура и расширяет поверхность атаки",
+      "keywords_en": [
+        "IT OT Convergence",
+        "IT OT Integration",
+        "IT OT Security",
+        "IT OT Risk",
+        "IT OT Visibility",
+        "IT OT Attack Surface"
+      ],
+      "keywords_ru": [
+        "Конвергенция IT и OT",
+        "интеграция IT и АСУ ТП",
+        "безопасность IT OT"
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Air Gap",
+      "goal": "Изолированные сегменты: разделяют IT и OT, но не гарантируют абсолютную защиту OT",
+      "keywords_en": [
+        "Air Gap Security",
+        "Air Gapped Network",
+        "Air Gap Attack",
+        "Air Gap Bypass",
+        "Air Gapped ICS"
+      ],
+      "keywords_ru": [
+        "Воздушный зазор",
+        "атака через воздушный зазор",
+        "обход воздушного зазора"
+      ]
+    },
+    {
+      "id": 12,
+      "section": "DMZ и сегментация",
+      "goal": "Архитектурная защита OT",
+      "keywords_en": [
+        "Industrial DMZ",
+        "OT DMZ",
+        "ICS DMZ",
+        "Industrial Network Segmentation",
+        "OT Security Architecture"
+      ],
+      "keywords_ru": [
+        "Промышленная DMZ",
+        "сегментация АСУ ТП",
+        "сегментация технологической сети"
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Purdue Model",
+      "goal": "Эволюция архитектуры OT",
+      "keywords_en": [
+        "Purdue Model",
+        "Purdue Architecture",
+        "Purdue Level 3.5",
+        "Purdue Modernization"
+      ],
+      "keywords_ru": [
+        "Модель Purdue",
+        "архитектура Purdue",
+        "уровень 3.5 Purdue"
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Remote Access OT",
+      "goal": "Удаленный доступ и подрядчики",
+      "keywords_en": [
+        "Secure Remote Access OT",
+        "Vendor Remote Access",
+        "Third Party Access OT",
+        "Remote Maintenance Security"
+      ],
+      "keywords_ru": [
+        "Удаленный доступ АСУ ТП",
+        "безопасный удаленный доступ АСУ ТП",
+        "подрядчики в АСУ ТП"
+      ]
+    },
+    {
+      "id": 15,
+      "section": "Visibility & Asset Inventory",
+      "goal": "Видимость инфраструктуры",
+      "keywords_en": [
+        "OT Visibility",
+        "OT Asset Inventory",
+        "Industrial Asset Discovery",
+        "Industrial Network Monitoring"
+      ],
+      "keywords_ru": [
+        "Инвентаризация АСУ ТП",
+        "обнаружение активов АСУ ТП",
+        "мониторинг технологической сети"
+      ]
+    },
+    {
+      "id": 16,
+      "section": "Attack Surface & Exposure",
+      "goal": "Поверхность атаки",
+      "keywords_en": [
+        "OT Attack Surface",
+        "Industrial Attack Surface",
+        "Exposed ICS Assets",
+        "Internet Exposed PLC",
+        "OT Exposure"
+      ],
+      "keywords_ru": [
+        "Поверхность атаки АСУ ТП",
+        "доступные из интернета ПЛК",
+        "аудит архитектуры АСУ ТП"
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Cyber-Physical Systems (CPS)",
+      "goal": "Концепции и стратегии рынка",
+      "keywords_en": [
+        "Cyber Physical Systems",
+        "CPS Security",
+        "Cyber Physical Risk",
+        "Cyber Physical Resilience",
+        "Cyber Physical Protection",
+        "Cyber Physical Infrastructure"
+      ],
+      "keywords_ru": [
+        "Киберфизические системы",
+        "киберфизическая безопасность",
+        "киберфизическая устойчивость"
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Cyber-Physical Assets & Critical Operations",
+      "goal": "Что реально защищается",
+      "keywords_en": [
+        "Critical Operations",
+        "Mission Critical Operations",
+        "Cyber Physical Assets",
+        "Critical Industrial Assets",
+        "Operational Assets",
+        "Protection of Critical Operations"
+      ],
+      "keywords_ru": [
+        "Киберфизические объекты",
+        "критические производственные объекты",
+        "критическая промышленная инфраструктура",
+        "технологическая инфраструктура"
+      ]
+    },
+    {
+      "id": 19,
+      "section": "Risk to Resilience",
+      "goal": "Новый язык западных вендоров",
+      "keywords_en": [
+        "Risk to Resilience",
+        "Resilience Strategy",
+        "Resilience Framework",
+        "Resilience by Design",
+        "Resilience Driven Security"
+      ],
+      "keywords_ru": [
+        "От риска к устойчивости",
+        "стратегия киберустойчивости",
+        "устойчивость критической инфраструктуры"
+      ]
+    },
+    {
+      "id": 20,
+      "section": "Secure Operations & Business Outcomes",
+      "goal": "Бизнес-эффект и ценность",
+      "keywords_en": [
+        "Secure Operations",
+        "Safe Operations",
+        "Production Continuity",
+        "Operational Availability",
+        "Business Continuity Industrial",
+        "Protection of Critical Operations"
+      ],
+      "keywords_ru": [
+        "Защита производственного процесса",
+        "безопасность и непрерывность производства",
+        "защита критических операций"
+      ]
+    },
+    {
+      "id": 21,
+      "section": "Знаковые атаки OT",
+      "goal": "Постоянный мониторинг исследований и кейсов",
+      "keywords_en": [
+        "Stuxnet",
+        "TRITON",
+        "TRISIS",
+        "Industroyer",
+        "Industroyer2",
+        "Pipedream",
+        "Incontroller",
+        "FrostyGoop",
+        "Havex",
+        "BlackEnergy",
+        "EKANS"
+      ],
+      "keywords_ru": [
+        "TRITON",
+        "TRISIS",
+        "Stuxnet",
+        "Industroyer",
+        "Pipedream",
+        "атака на Colonial Pipeline",
+        "атака на энергосистему Украины"
+      ]
+    }
+  ]
+}
