@@ -1,5 +1,8 @@
 __pycache__/
 *.py[cod]
 .env
+venv/
 data/snapshots/
-reports/*.tmp
+reports/
+logs/
+.tmp_ci/
