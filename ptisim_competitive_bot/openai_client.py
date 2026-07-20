@@ -1,18 +1,25 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timedelta
 
 from .catalog import Catalog
 from .config import get_env, load_dotenv
-from .prompt_builder import build_competitive_prompt
+from .prompt_builder import (
+    build_competitive_prompt,
+    build_news_prompt,
+    load_system_prompt,
+)
 
 
 OPENAI_RESPONSES_ENDPOINT = "https://api.openai.com/v1/responses"
 DEFAULT_OPENAI_MODEL = "gpt-5.4-mini"
+MARKDOWN_LINK_RE = re.compile(r"\[([^\]]+)\]\((?:https?://|www\.)[^)\s]+[^)]*\)")
+BARE_URL_RE = re.compile(r"(?:https?://|www\.)\S+")
+WEB_CITATION_RE = re.compile(r"【[^】]*(?:source|cite|search|turn)[^】]*】", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -43,6 +50,15 @@ def _extract_text(payload: dict) -> str:
     return "\n".join(block.strip() for block in text_blocks if block.strip()).strip()
 
 
+def _remove_urls(text: str) -> str:
+    text = MARKDOWN_LINK_RE.sub(r"\1", text)
+    text = WEB_CITATION_RE.sub("", text)
+    text = BARE_URL_RE.sub("", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r" *\n *", "\n", text)
+    return text.strip()
+
+
 def openai_generate(
     prompt: str,
     *,
@@ -53,6 +69,7 @@ def openai_generate(
     search_context_size: str = "low",
     temperature: float = 0.2,
     max_output_tokens: int = 2500,
+    remove_urls: bool = False,
 ) -> OpenAIResponse:
     api_key, resolved_model = _read_openai_config(model)
     payload: dict = {
@@ -88,6 +105,8 @@ def openai_generate(
     text = _extract_text(response_payload)
     if not text:
         text = json.dumps(response_payload, ensure_ascii=False, indent=2)[:3000]
+    if remove_urls:
+        text = _remove_urls(text)
     return OpenAIResponse(text=text, raw=response_payload)
 
 
@@ -102,123 +121,8 @@ def openai_competitive_brief(
         model=model,
         temperature=0.2,
         max_output_tokens=3000,
-        instructions=(
-            "Ты аналитик competitive intelligence для B2B cybersecurity и OT/ICS security. "
-            "Пиши на русском, кратко, проверяемо, отделяй факты от гипотез и не выдумывай даты."
-        ),
+        instructions=load_system_prompt("competitive_system.md"),
     )
-
-
-def build_news_prompt(catalog: Catalog, days: int = 7, topic: str | None = None) -> str:
-    today = datetime.now().date()
-    period_start = today - timedelta(days=max(days - 1, 0))
-    base_prompt = build_competitive_prompt(catalog, topic=topic)
-    competitors = catalog.list_competitors()
-    competitor_names = ", ".join(f"{product.name} ({product.vendor})" for product in competitors)
-
-    return f"""{base_prompt}
-
-Дополнительная задача: подготовь полноценный еженедельный competitive intelligence отчет по актуальным новостям из сети.
-
-Период мониторинга:
-- с {period_start.isoformat()} по {today.isoformat()} включительно;
-- если источник старше периода, используй его только как контекст и явно помечай "контекст, не новость недели";
-- не выдавай старые релизы за свежие новости.
-
-Основной объект анализа:
-- PT ISIM / Positive Technologies.
-
-Конкурентный периметр:
-- международные конкуренты и смежные игроки: Claroty, Dragos, Nozomi Networks, Armis OT, Forescout OT, Tenable OT Security, Microsoft Defender for IoT, TXOne Networks, Fortinet OT Security, Palo Alto OT Security, Cisco Industrial Security;
-- российский/локальный периметр: Kaspersky Industrial CyberSecurity, KICS, Ростелеком-Солар АСУ ТП, Код Безопасности АСУ ТП, InfoTeCS АСУ ТП, отечественные СЗИ КИИ;
-- конкуренты из локальной базы: {competitor_names}.
-
-Методика поиска:
-1. Используй web search.
-2. Сначала ищи свежие новости и пресс-релизы по конкурентам.
-3. Затем ищи свежие исследования, advisory, threat reports, CVE/ICS vulnerability notes и регуляторные новости.
-4. Затем ищи рыночные материалы по CPS, cyber-physical resilience, OT visibility, attack surface, secure operations и production continuity.
-5. Приоритет источников: официальные сайты вендоров, security research blogs, CISA/ICS advisories и регуляторы, отраслевые СМИ, аналитические отчеты. Соцсети и пересказы используй только как указатель для ручной проверки.
-
-Что считать полезным сигналом:
-- новый релиз продукта, новая функция, AI/automation, cloud/on-prem, secure access, asset inventory, exposure management;
-- новое позиционирование или изменение языка вендора;
-- партнерство, сделка, M&A, географическая экспансия;
-- свежий отчет об угрозах, инцидент, malware/ransomware, OT/ICS vulnerability, атака на техпроцесс или физические последствия;
-- новая регуляторика, стандарт, compliance-требование;
-- рыночный сдвиг в сторону CPS, resilience, secure operations, critical operations, production continuity.
-
-Требуемый формат отчета:
-
-# Еженедельный конкурентный анализ PT ISIM
-
-## 1. Executive Summary
-- 7-10 bullets.
-- У каждого пункта должен быть тег: [Высокая важность], [Средняя важность] или [Низкая важность].
-- Каждый пункт должен объяснять "что произошло" и "почему это важно для PT ISIM".
-
-## 2. Таблица подтвержденных сигналов
-Сделай таблицу:
-| Дата | Раздел мониторинга | Игрок/тема | Сигнал | Источник | Уверенность | Влияние на PT ISIM |
-
-Правила для таблицы:
-- включай только сигналы с источником;
-- если дата не найдена, пиши "дата не подтверждена";
-- уверенность: высокая / средняя / низкая;
-- влияние: риск / возможность / нейтрально / требуется проверка.
-
-## 3. Анализ конкурентов
-Для каждого важного конкурента, по которому есть свежий сигнал:
-- что изменилось за неделю;
-- как это влияет на позиционирование конкурента;
-- какой sales/marketing аргумент может использовать конкурент;
-- как PT ISIM может ответить.
-
-Если по конкуренту свежих новостей нет, не придумывай: напиши "свежих подтвержденных сигналов не найдено".
-
-## 4. Анализ по карте мониторинга
-Разложи находки по разделам из карты мониторинга.
-Обязательно выдели, если есть сигналы по:
-- 1. Конкуренты;
-- 2. Продуктовые категории;
-- 3-6. Атаки, физические последствия, malware, уязвимости;
-- 7. Регуляторика и стандарты;
-- 9, 17, 19, 20. Resilience, CPS, risk to resilience, secure operations;
-- 10-16. IT/OT convergence, air gap, DMZ, Purdue, remote access, visibility, attack surface.
-
-## 5. Риски для PT ISIM
-Сделай список 5-8 рисков:
-- рыночный риск;
-- продуктовый риск;
-- messaging/позиционирование;
-- sales-риск;
-- риск по регуляторике или доверенности источников.
-
-## 6. Возможности для PT ISIM
-Сделай список 5-8 возможностей:
-- какие формулировки усилить;
-- какие сценарии продаж подчеркнуть;
-- какие интеграции/функции стоит проверить с продуктовой командой;
-- какие темы использовать в контенте и sales enablement.
-
-## 7. Battlecard-выводы
-Сделай короткие battlecard bullets:
-- "Если конкурент говорит X, отвечать Y";
-- "Что спросить у заказчика";
-- "Какие доказательства нужны";
-- "Какие тезисы нельзя использовать без проверки".
-
-## 8. Что проверить вручную
-Список источников, дат, заявлений и гипотез, которые обязательно проверить перед использованием в презентациях, battlecards и внешних материалах.
-
-Критические правила качества:
-- Не выдумывай новости, даты, релизы и сделки.
-- Не подменяй новости недели старыми материалами.
-- Если web search не нашел достаточно свежих материалов, честно напиши это в начале отчета.
-- Разделяй: факт / интерпретация / рекомендация.
-- Всегда указывай ссылки на источники там, где они есть.
-- Пиши на русском, деловым языком, без рекламного тона.
-"""
 
 
 def openai_news_brief(
@@ -238,9 +142,5 @@ def openai_news_brief(
         search_context_size="medium",
         temperature=0.2,
         max_output_tokens=8000,
-        instructions=(
-            "Ты аналитик competitive intelligence для OT/ICS security. "
-            "Работай строго по актуальным новостям из сети, пиши на русском, указывай источники, "
-            "не выдумывай факты и отделяй подтвержденные факты от интерпретаций и рекомендаций."
-        ),
+        instructions=load_system_prompt("weekly_news_system.md"),
     )

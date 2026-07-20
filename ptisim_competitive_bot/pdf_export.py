@@ -115,7 +115,6 @@ def markdown_to_pdf(markdown_path: Path, pdf_path: Path | None = None, title: st
         from reportlab.platypus import (
             ListFlowable,
             ListItem,
-            PageBreak,
             Paragraph,
             SimpleDocTemplate,
             Spacer,
@@ -196,7 +195,7 @@ def markdown_to_pdf(markdown_path: Path, pdf_path: Path | None = None, title: st
             continue
 
         if stripped == "---":
-            story.append(PageBreak())
+            story.append(Spacer(1, 2))
             index += 1
             continue
 

@@ -3,8 +3,9 @@ name: PT ISIM Weekly Competitive Report
 on:
   workflow_dispatch:
   schedule:
-    # 09:00 Europe/Moscow, Monday. GitHub cron uses UTC.
-    - cron: "0 6 * * 1"
+    # 10:00 Europe/Moscow, Tuesday. GitHub cron uses UTC.
+    # Avoid minute 0 because scheduled workflows can be delayed or dropped under high load.
+    - cron: "0 7 * * 2"
 
 permissions:
   contents: read

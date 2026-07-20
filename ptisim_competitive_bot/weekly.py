@@ -1,15 +1,22 @@
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from pathlib import Path
 
-from .analysis import render_report, write_report
+from .analysis import write_report
 from .catalog import Catalog
 from .config import get_env
-from .openai_client import openai_competitive_brief, openai_news_brief
+from .openai_client import openai_news_brief
 from .pdf_export import markdown_to_pdf
 from .sources import scan_catalog, write_snapshots
 from .telegram_bot import send_telegram_document, send_telegram_message
+
+
+def _compact_report_text(text: str) -> str:
+    text = re.sub(r"(?m)^\s*---+\s*$", "", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip() + "\n"
 
 
 def run_weekly_analysis(
@@ -24,27 +31,38 @@ def run_weekly_analysis(
     max_chars: int = 4000,
 ) -> Path:
     stamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
-    report_path = out_dir / f"ptisim_weekly_competitive_report_{stamp}.md"
-    content = render_report(catalog)
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    report_path = out_dir / f"ot_ics_weekly_news_report_{stamp}.md"
+
+    content = (
+        "# Еженедельный обзор OT/ICS security\n\n"
+        f"Сформировано: {generated_at}\n\n"
+    )
 
     openai_text = ""
     if include_openai_brief:
-        try:
-            openai_response = openai_competitive_brief(catalog)
-            openai_text = openai_response.text
-        except Exception as exc:
-            openai_text = f"OpenAI brief не сформирован: {exc}"
-        content = content + "\n\n## OpenAI AI Brief\n\n" + openai_text.strip() + "\n"
+        openai_text = (
+            "Параметр --openai-brief отключен для weekly-отчета, "
+            "используйте --news-brief для новостного обзора.\n"
+        )
+        content += openai_text
 
     news_text = ""
     if include_news_brief:
         try:
             news_response = openai_news_brief(catalog, days=news_days)
-            news_text = news_response.text
+            news_text = _compact_report_text(news_response.text)
         except Exception as exc:
-            news_text = f"OpenAI news brief не сформирован: {exc}"
-        content = content + f"\n\n## OpenAI News Brief: последние {news_days} дней\n\n" + news_text.strip() + "\n"
+            news_text = f"Новостной обзор не сформирован: {exc}"
+        content += news_text
 
+    if not include_news_brief and not include_openai_brief:
+        content += (
+            "Новостной обзор не запускался. Для формирования отчета используйте "
+            "параметр --news-brief.\n"
+        )
+
+    content = _compact_report_text(content)
     write_report(report_path, content)
     pdf_path = markdown_to_pdf(report_path) if export_pdf else None
 
@@ -62,7 +80,7 @@ def run_weekly_analysis(
         if not token or not chat_id:
             raise RuntimeError("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env to send weekly reports.")
         message = (
-            "Еженедельный конкурентный анализ PT ISIM готов.\n\n"
+            "Еженедельный обзор OT/ICS security готов.\n\n"
             f"Отчет: {report_path}\n"
             f"{scan_line}\n\n"
             "Краткая версия:\n"
@@ -74,7 +92,7 @@ def run_weekly_analysis(
                 token,
                 int(chat_id),
                 pdf_path,
-                caption="PDF-версия еженедельного конкурентного отчета PT ISIM",
+                caption="PDF-версия еженедельного обзора OT/ICS security",
             )
 
     return report_path
