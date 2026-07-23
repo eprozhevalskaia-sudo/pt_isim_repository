@@ -6,3 +6,5 @@ data/snapshots/
 reports/
 logs/
 .tmp_ci/
+.tmp_docx_render/
+tmp/

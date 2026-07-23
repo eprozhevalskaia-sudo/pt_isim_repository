@@ -43,4 +43,4 @@ jobs:
           test -n "$TELEGRAM_CHAT_ID" || (echo "TELEGRAM_CHAT_ID secret is missing" && exit 1)
 
       - name: Generate and send weekly report
-        run: python -m ptisim_competitive_bot weekly --news-brief --pdf --send-telegram
+        run: python -m ptisim_competitive_bot weekly --news-brief --docx --send-telegram

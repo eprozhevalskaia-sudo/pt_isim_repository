@@ -42,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     weekly.add_argument("--news-brief", action="store_true", help="Add an OpenAI web-search news brief.")
     weekly.add_argument("--news-days", type=int, default=7, help="Fresh-news period for --news-brief.")
     weekly.add_argument("--pdf", action="store_true", help="Export the weekly Markdown report to PDF.")
+    weekly.add_argument("--docx", action="store_true", help="Export the weekly Markdown report to Word DOCX.")
     weekly.add_argument("--max-chars", type=int, default=4000)
 
     pdf = subparsers.add_parser("pdf", help="Convert a Markdown report to PDF.")
@@ -123,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
                 include_news_brief=args.news_brief,
                 news_days=args.news_days,
                 export_pdf=args.pdf,
+                export_docx=args.docx,
                 max_chars=args.max_chars,
             )
             print(f"Weekly report written to {path}")

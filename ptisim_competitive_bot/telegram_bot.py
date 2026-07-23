@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import time
 import urllib.parse
 import urllib.request
@@ -48,11 +49,12 @@ def _post_multipart(token: str, method: str, fields: dict[str, str], files: dict
 
     for name, path in files.items():
         filename = path.name
+        content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
         body.extend(f"--{boundary}\r\n".encode("utf-8"))
         body.extend(
             f'Content-Disposition: form-data; name="{name}"; filename="{filename}"\r\n'.encode("utf-8")
         )
-        body.extend(b"Content-Type: application/pdf\r\n\r\n")
+        body.extend(f"Content-Type: {content_type}\r\n\r\n".encode("utf-8"))
         body.extend(path.read_bytes())
         body.extend(b"\r\n")
 

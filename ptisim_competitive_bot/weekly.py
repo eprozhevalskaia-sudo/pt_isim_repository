@@ -7,6 +7,7 @@ from pathlib import Path
 from .analysis import write_report
 from .catalog import Catalog
 from .config import get_env
+from .docx_export import markdown_to_docx
 from .openai_client import openai_news_brief
 from .pdf_export import markdown_to_pdf
 from .sources import scan_catalog, write_snapshots
@@ -28,6 +29,7 @@ def run_weekly_analysis(
     include_news_brief: bool = False,
     news_days: int = 7,
     export_pdf: bool = False,
+    export_docx: bool = False,
     max_chars: int = 4000,
 ) -> Path:
     stamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
@@ -65,6 +67,10 @@ def run_weekly_analysis(
     content = _compact_report_text(content)
     write_report(report_path, content)
     pdf_path = markdown_to_pdf(report_path) if export_pdf else None
+    docx_path = markdown_to_docx(
+        report_path,
+        title="Еженедельный обзор OT/ICS security",
+    ) if export_docx else None
 
     scan_line = "Сканирование источников: не запускалось."
     if scan_sources:
@@ -93,6 +99,13 @@ def run_weekly_analysis(
                 int(chat_id),
                 pdf_path,
                 caption="PDF-версия еженедельного обзора OT/ICS security",
+            )
+        if docx_path:
+            send_telegram_document(
+                token,
+                int(chat_id),
+                docx_path,
+                caption="Word-версия еженедельного обзора OT/ICS security",
             )
 
     return report_path

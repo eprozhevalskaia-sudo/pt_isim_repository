@@ -141,6 +141,6 @@ def openai_news_brief(
         require_web_search=True,
         search_context_size="medium",
         temperature=0.2,
-        max_output_tokens=8000,
+        max_output_tokens=16000,
         instructions=load_system_prompt("weekly_news_system.md"),
     )
