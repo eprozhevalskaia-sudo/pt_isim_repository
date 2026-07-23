@@ -30,8 +30,19 @@ def _ensure_reportlab() -> None:
 
 
 def _clean_inline(text: str) -> str:
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
+    links: list[tuple[str, str]] = []
+
+    def keep_link(match: re.Match[str]) -> str:
+        label = html.escape(match.group(1), quote=False)
+        url = html.escape(match.group(2), quote=True)
+        token = f"__PTISIM_LINK_{len(links)}__"
+        links.append((token, f'<a href="{url}">{label}</a>'))
+        return token
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", keep_link, text)
     text = html.escape(text)
+    for token, link_html in links:
+        text = text.replace(html.escape(token), link_html)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"`([^`]+)`", r"<font name='Courier'>\1</font>", text)
     return text
