@@ -139,7 +139,7 @@ def openai_news_brief(
         model=resolved_model,
         use_web_search=True,
         require_web_search=True,
-        search_context_size="medium",
+        search_context_size="high",
         temperature=0.2,
         max_output_tokens=16000,
         instructions=load_system_prompt("weekly_news_system.md"),

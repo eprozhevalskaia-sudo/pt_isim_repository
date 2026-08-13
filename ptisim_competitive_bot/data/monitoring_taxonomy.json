@@ -70,7 +70,12 @@
         "DCS Attack",
         "HMI Attack",
         "Engineering Workstation Attack",
-        "Physical Process Impact"
+        "Physical Process Impact",
+        "Automated Control Functions Affected",
+        "Manual Operation After Cyberattack",
+        "Water Treatment Plant Control Attack",
+        "Pump Station Cyberattack",
+        "Lift Station Cyberattack"
       ],
       "keywords_ru": [
         "Атака на технологический процесс",
@@ -78,7 +83,11 @@
         "изменение логики ПЛК",
         "подмена проекта SCADA",
         "атака на DCS",
-        "атака на систему противоаварийной защиты"
+        "атака на систему противоаварийной защиты",
+        "нарушение автоматизированного управления",
+        "ручное управление после кибератаки",
+        "атака на водоочистную станцию",
+        "атака на насосную станцию"
       ]
     },
     {
@@ -92,13 +101,21 @@
         "Equipment Damage",
         "Plant Shutdown",
         "Production Disruption",
-        "Safety Incident"
+        "Safety Incident",
+        "Manual Operations",
+        "Water Service Disruption",
+        "Utility Operations Disruption",
+        "Automated Control Disruption"
       ],
       "keywords_ru": [
         "Остановка производства из-за кибератаки",
         "повреждение оборудования",
         "технологическая авария вследствие кибератаки",
-        "нарушение производственного процесса"
+        "нарушение производственного процесса",
+        "переход на ручное управление",
+        "нарушение водоснабжения",
+        "сбой коммунальной инфраструктуры",
+        "нарушение автоматизированного управления"
       ]
     },
     {
@@ -112,14 +129,28 @@
         "Industrial Malware",
         "OT Ransomware",
         "Critical Infrastructure Attack",
-        "Operational Technology Breach"
+        "Operational Technology Breach",
+        "Water Utility Cyberattack",
+        "Wastewater Cyberattack",
+        "Municipal Water OT Attack",
+        "Water Treatment Plant Cyber Incident",
+        "Coordinated OT Attacks",
+        "SCADA Water Utility Attack",
+        "Pump Station Cyberattack",
+        "Lift Station Cyberattack"
       ],
       "keywords_ru": [
         "Атака на АСУ ТП",
         "атака на SCADA",
         "атака на ПЛК",
         "шифровальщик в ОТ-сети",
-        "вредоносное ПО АСУ ТП"
+        "вредоносное ПО АСУ ТП",
+        "атака на водоканал",
+        "атака на водоснабжение",
+        "атака на водоотведение",
+        "атака на коммунальную инфраструктуру",
+        "скоординированные атаки OT",
+        "киберинцидент на водоочистной станции"
       ]
     },
     {
@@ -175,7 +206,12 @@
         "Water Utility Cybersecurity",
         "Chemical Plant Cybersecurity",
         "Mining Cybersecurity",
-        "Manufacturing Cybersecurity"
+        "Manufacturing Cybersecurity",
+        "Water and Wastewater Cybersecurity",
+        "Water Utility Cyberattack",
+        "Municipal Utility Cybersecurity",
+        "Water Treatment Plant Cybersecurity",
+        "Wastewater Utility Cybersecurity"
       ],
       "keywords_ru": [
         "Кибербезопасность нефтегаз",
@@ -183,7 +219,11 @@
         "металлургия",
         "химическая промышленность",
         "водоканал",
-        "горнодобывающая отрасль"
+        "горнодобывающая отрасль",
+        "кибербезопасность водоснабжения",
+        "водоснабжение и водоотведение",
+        "водоканал кибератака",
+        "муниципальная инфраструктура кибербезопасность"
       ]
     },
     {
@@ -280,12 +320,19 @@
         "Secure Remote Access OT",
         "Vendor Remote Access",
         "Third Party Access OT",
-        "Remote Maintenance Security"
+        "Remote Maintenance Security",
+        "Cellular Modem SCADA",
+        "Remote PLC Access",
+        "Internet Accessible Remote Access",
+        "Remote Access Water Utility"
       ],
       "keywords_ru": [
         "Удаленный доступ АСУ ТП",
         "безопасный удаленный доступ АСУ ТП",
-        "подрядчики в АСУ ТП"
+        "подрядчики в АСУ ТП",
+        "удаленный доступ к ПЛК",
+        "SCADA через сотовую связь",
+        "удаленный доступ водоканал"
       ]
     },
     {
@@ -313,12 +360,21 @@
         "Industrial Attack Surface",
         "Exposed ICS Assets",
         "Internet Exposed PLC",
-        "OT Exposure"
+        "OT Exposure",
+        "Internet-Exposed PLC",
+        "Internet Facing PLC",
+        "Exposed SCADA",
+        "Exposed Water Utility Systems",
+        "Internet-Exposed ICS Devices"
       ],
       "keywords_ru": [
         "Поверхность атаки АСУ ТП",
         "доступные из интернета ПЛК",
-        "аудит архитектуры АСУ ТП"
+        "аудит архитектуры АСУ ТП",
+        "ПЛК доступен из интернета",
+        "SCADA доступна из интернета",
+        "доступные из интернета системы водоканала",
+        "интернет-экспонированные устройства АСУ ТП"
       ]
     },
     {
@@ -349,13 +405,21 @@
         "Cyber Physical Assets",
         "Critical Industrial Assets",
         "Operational Assets",
-        "Protection of Critical Operations"
+        "Protection of Critical Operations",
+        "Community Water Systems",
+        "Water Treatment Operations",
+        "Municipal Critical Operations",
+        "Utility Operational Assets"
       ],
       "keywords_ru": [
         "Киберфизические объекты",
         "критические производственные объекты",
         "критическая промышленная инфраструктура",
-        "технологическая инфраструктура"
+        "технологическая инфраструктура",
+        "объекты водоснабжения",
+        "критические коммунальные объекты",
+        "муниципальные критические операции",
+        "технологические активы водоканала"
       ]
     },
     {
@@ -385,12 +449,19 @@
         "Production Continuity",
         "Operational Availability",
         "Business Continuity Industrial",
-        "Protection of Critical Operations"
+        "Protection of Critical Operations",
+        "Manual Operation Continuity",
+        "Utility Service Continuity",
+        "Water Operations Continuity",
+        "Safe Utility Operations"
       ],
       "keywords_ru": [
         "Защита производственного процесса",
         "безопасность и непрерывность производства",
-        "защита критических операций"
+        "защита критических операций",
+        "непрерывность водоснабжения",
+        "ручное управление для сохранения работы",
+        "безопасная эксплуатация коммунальной инфраструктуры"
       ]
     },
     {

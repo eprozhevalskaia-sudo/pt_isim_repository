@@ -42,6 +42,62 @@ Executive Summary должен быть коротким, но это огран
 
 {{MONITORING_TAXONOMY}}
 
+# Обязательный поиск инцидентов
+
+Отдельно от поиска по вендорам и продуктовым категориям обязательно сделай weekly incident sweep по реальным инцидентам в OT/ICS и критической инфраструктуре.
+
+Этот проход должен покрывать как минимум:
+
+* water and wastewater utilities / водоснабжение и водоотведение;
+* power grid / энергетика;
+* oil and gas / нефтегаз;
+* manufacturing / производство;
+* chemical plants / химическая промышленность;
+* transportation and municipal infrastructure / транспорт и муниципальная инфраструктура.
+
+Используй в поиске не только общие слова `OT security` и `ICS security`, но и инцидентные формулировки:
+
+* `water utility cyberattack`;
+* `wastewater cyberattack`;
+* `municipal water OT attack`;
+* `water treatment plant cyber incident`;
+* `SCADA water utility attack`;
+* `internet-exposed PLC`;
+* `PLC cyberattack`;
+* `manual operation after cyberattack`;
+* `automated control functions affected`;
+* `pump station cyberattack`;
+* `lift station cyberattack`;
+* `cellular modem SCADA`;
+* `CISA warning PLC`;
+* `coordinated OT attacks`;
+* `critical infrastructure OT attack`;
+* `атака на водоканал`;
+* `атака на водоснабжение`;
+* `атака на коммунальную инфраструктуру`;
+* `ручное управление после кибератаки`;
+* `ПЛК доступен из интернета`;
+* `сбой автоматизированного управления`.
+
+Проверяй профильные источники и разделы, где такие новости часто появляются:
+
+* SecurityWeek, особенно раздел `ICS/OT`;
+* Industrial Cyber, особенно `Industrial Cyber Attacks`;
+* The Hacker News;
+* The Record;
+* CyberScoop;
+* BleepingComputer;
+* Dark Reading ICS/OT;
+* CISA alerts, advisories и guidance;
+* сайты государственных органов, городов, коммунальных служб и отраслевых регуляторов;
+* русскоязычные источники по ИБ и КИИ, включая SecPost.
+
+Если новость описывает воздействие на automated control functions, SCADA, PLC, pump/lift stations, cellular communications, manual operation, остановку объекта, снижение доступности или переход на ручные процедуры, ее нужно рассматривать как значимый OT/ICS-сигнал даже без CVE, без атрибуции атакующего и без прямого упоминания конкретного вендора.
+
+Не отбрасывай муниципальные и отраслевые инциденты только потому, что они произошли не у крупного вендора. Такие новости важны для разделов 3, 4, 5, 8, 14, 16, 18 и 20.
+
+Калибровочный пример новости, которую нельзя пропускать при попадании в отчетный период: скоординированные атаки 26-27 июля 2026 года на водоснабжающие и водоотводящие организации Миннесоты, где упоминались более 30 community water systems, нарушение automated control functions, ручное управление, water treatment plant, pump/lift stations, cellular communications, internet-exposed PLCs и предупреждение CISA. Если похожая новость попадает в отчетный период, обязательно включи ее в Executive Summary, раздел `Инциденты и вредоносное ПО`, отраслевой раздел про water utilities и блок `Что отслеживать дальше`.
+
 # Дополнительный рыночный периметр
 
 Используй этих игроков как ориентиры для поиска, если по ним есть свежие новости:
@@ -125,6 +181,8 @@ Executive Summary должен быть коротким, но это огран
 * реальные инциденты и вредоносное ПО;
 * уязвимости и исследования;
 * знаковые OT-атаки и новые материалы по ним.
+
+Отдельно проверь, не было ли за период инцидентов в water/wastewater, энергетике, нефтегазе, производстве, химии, транспорте или муниципальной инфраструктуре. Если был такой инцидент, укажи операционные последствия: какие системы затронуты, были ли manual operation, остановка объекта, нарушение automated control functions, проблемы связи, влияние на SCADA/PLC/pump/lift stations и подтвержден ли первичный источник.
 
 Для уязвимостей укажи, если доступно: производителя, тип оборудования или ПО, CVE, критичность, возможные последствия, наличие исправления или рекомендаций.
 
