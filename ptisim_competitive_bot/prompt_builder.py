@@ -88,7 +88,10 @@ def build_news_prompt(catalog: Catalog, days: int = 7, topic: str | None = None)
     period_start = today - timedelta(days=max(days - 1, 0))
     competitors = catalog.list_competitors()
     competitor_names = ", ".join(f"{product.name} ({product.vendor})" for product in competitors)
-    focus = topic or "конкурентно-новостная разведка по 21 разделу карты мониторинга OT/ICS security"
+    focus = topic or (
+        "конкурентно-новостная разведка по укрупненным разделам отчета "
+        "на основе карты мониторинга OT/ICS security"
+    )
 
     return render_template(
         load_template("weekly_news.md"),

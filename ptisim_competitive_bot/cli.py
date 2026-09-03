@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -10,6 +11,7 @@ from .config import get_env, load_dotenv
 from .openai_client import openai_competitive_brief, openai_generate, openai_news_brief
 from .pdf_export import markdown_to_pdf
 from .sources import scan_catalog, write_snapshots
+from .storage import database_status, init_database
 from .telegram_bot import get_recent_chats, run_telegram_bot, send_configured_test_message
 from .weekly import run_weekly_analysis
 
@@ -72,6 +74,9 @@ def build_parser() -> argparse.ArgumentParser:
     news.add_argument("--topic", default=None, help="Optional focus topic for the news brief.")
     news.add_argument("--days", type=int, default=7, help="Fresh-news period in days.")
     news.add_argument("--model", default=None, help="Optional OpenAI web model override.")
+
+    subparsers.add_parser("db-init", help="Create cloud database tables from DATABASE_URL.")
+    subparsers.add_parser("db-status", help="Show saved report/source counts from DATABASE_URL.")
     return parser
 
 
@@ -172,6 +177,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "openai-news-brief":
             response = openai_news_brief(catalog, days=args.days, topic=args.topic, model=args.model)
             print(response.text)
+            return 0
+
+        if args.command == "db-init":
+            init_database()
+            print("Cloud database tables are ready.")
+            return 0
+
+        if args.command == "db-status":
+            print(json.dumps(database_status(), ensure_ascii=False, indent=2, default=str))
             return 0
 
     except Exception as exc:

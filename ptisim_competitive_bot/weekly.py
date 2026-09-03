@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from .analysis import write_report
@@ -11,6 +11,7 @@ from .docx_export import markdown_to_docx
 from .openai_client import openai_news_brief
 from .pdf_export import markdown_to_pdf
 from .sources import scan_catalog, write_snapshots
+from .storage import save_report_run_if_configured
 from .telegram_bot import send_telegram_document, send_telegram_message
 
 
@@ -34,6 +35,8 @@ def run_weekly_analysis(
 ) -> Path:
     stamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    period_end = datetime.now().date()
+    period_start = period_end - timedelta(days=max(news_days - 1, 0))
     report_path = out_dir / f"ot_ics_weekly_news_report_{stamp}.md"
 
     content = (
@@ -107,5 +110,20 @@ def run_weekly_analysis(
                 docx_path,
                 caption="Word-версия еженедельного обзора OT/ICS security",
             )
+
+    stored_report = save_report_run_if_configured(
+        markdown_path=report_path,
+        period_start=period_start,
+        period_end=period_end,
+        report_title="Еженедельный обзор OT/ICS security",
+        docx_path=docx_path,
+        pdf_path=pdf_path,
+        telegram_sent=send_telegram,
+    )
+    if stored_report:
+        print(
+            "Saved report to cloud database: "
+            f"report_run_id={stored_report.report_run_id}, sources={stored_report.source_count}"
+        )
 
     return report_path

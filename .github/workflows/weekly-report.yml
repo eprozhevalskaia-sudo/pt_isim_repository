@@ -21,6 +21,7 @@ jobs:
       OPENAI_WEB_MODEL: ${{ secrets.OPENAI_WEB_MODEL }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
     steps:
       - name: Check out repository
@@ -44,3 +45,15 @@ jobs:
 
       - name: Generate and send weekly report
         run: python -m ptisim_competitive_bot weekly --news-brief --docx --send-telegram
+
+      - name: Upload weekly report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-ot-ics-report
+          path: |
+            reports/weekly/*.md
+            reports/weekly/*.docx
+            reports/weekly/*.pdf
+          if-no-files-found: warn
+          retention-days: 30
