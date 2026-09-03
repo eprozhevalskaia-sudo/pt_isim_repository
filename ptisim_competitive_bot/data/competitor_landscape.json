@@ -1,0 +1,250 @@
+{
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Обязательные конкуренты",
+      "description": "Игроки, по которым бот должен делать отдельный поиск в каждом еженедельном отчете."
+    },
+    {
+      "tier": 2,
+      "name": "Расширенный конкурентный периметр",
+      "description": "Игроки, которых нужно проверять при наличии свежих сигналов, релизов, исследований или заметной отраслевой повестки."
+    },
+    {
+      "tier": 3,
+      "name": "Смежные и инфраструктурные игроки",
+      "description": "Крупные security- и industrial-вендоры, которые могут формировать повестку OT/ICS через платформы, сервисы, регуляторику, партнерства и архитектурные подходы."
+    }
+  ],
+  "competitors": [
+    {
+      "id": "kaspersky_kics",
+      "tier": 1,
+      "name": "Kaspersky Industrial CyberSecurity",
+      "vendor": "Kaspersky",
+      "market_scope": "global_ru",
+      "categories": ["industrial cybersecurity platform", "OT endpoint protection", "OT network monitoring", "ICS threat intelligence"],
+      "aliases": [
+        "Kaspersky Industrial CyberSecurity",
+        "KICS",
+        "Kaspersky ICS",
+        "Kaspersky ICS CERT",
+        "Kaspersky ICS-CERT",
+        "Лаборатория Касперского АСУ ТП",
+        "Kaspersky для промышленных систем"
+      ],
+      "official_sources": [
+        "https://www.kaspersky.com/enterprise-security/industrial",
+        "https://www.kaspersky.ru/enterprise-security/industrial",
+        "https://ics-cert.kaspersky.com/",
+        "https://securelist.com/"
+      ],
+      "required_queries": [
+        "Kaspersky Industrial CyberSecurity release update report research",
+        "KICS industrial cybersecurity АСУ ТП релиз обновление исследование",
+        "site:ics-cert.kaspersky.com ICS vulnerability report industrial cybersecurity",
+        "site:securelist.com ICS OT industrial cybersecurity Kaspersky"
+      ],
+      "watch_for": [
+        "новые версии и функции KICS",
+        "исследования Kaspersky ICS CERT",
+        "отчеты по угрозам для промышленных систем",
+        "уязвимости, advisory и эксплуатация в промышленном контуре",
+        "российская регуляторная и КИИ-повестка"
+      ]
+    },
+    {
+      "id": "claroty",
+      "tier": 1,
+      "name": "Claroty",
+      "vendor": "Claroty",
+      "market_scope": "global",
+      "categories": ["CPS security", "OT security platform", "exposure management", "asset visibility"],
+      "aliases": ["Claroty", "Claroty xDome", "Claroty CTD", "Team82"],
+      "official_sources": ["https://claroty.com/", "https://claroty.com/resources", "https://claroty.com/team82"],
+      "required_queries": [
+        "Claroty xDome release update partnership integration OT security",
+        "Claroty Team82 research ICS vulnerability",
+        "Claroty CPS security operational resilience"
+      ],
+      "watch_for": ["релизы xDome", "исследования Team82", "партнерства", "CPS security", "exposure management"]
+    },
+    {
+      "id": "dragos",
+      "tier": 1,
+      "name": "Dragos",
+      "vendor": "Dragos",
+      "market_scope": "global",
+      "categories": ["industrial cybersecurity platform", "OT threat intelligence", "incident response", "asset visibility"],
+      "aliases": ["Dragos", "Dragos Platform", "Dragos WorldView", "Dragos OT-CERT", "EmberAI"],
+      "official_sources": ["https://www.dragos.com/", "https://www.dragos.com/resources/", "https://www.dragos.com/blog/"],
+      "required_queries": [
+        "Dragos Platform release update OT cybersecurity",
+        "Dragos threat intelligence report OT ICS",
+        "Dragos EmberAI industrial cybersecurity",
+        "Dragos OT-CERT advisory"
+      ],
+      "watch_for": ["платформа Dragos", "WorldView", "OT-CERT", "отчеты об угрозах", "EmberAI", "инцидентная экспертиза"]
+    },
+    {
+      "id": "nozomi_networks",
+      "tier": 1,
+      "name": "Nozomi Networks",
+      "vendor": "Nozomi Networks",
+      "market_scope": "global",
+      "categories": ["OT/IoT visibility", "threat detection", "AI in OT", "CPS security"],
+      "aliases": ["Nozomi Networks", "Nozomi Guardian", "Nozomi Vantage"],
+      "official_sources": ["https://www.nozominetworks.com/", "https://www.nozominetworks.com/resources", "https://www.nozominetworks.com/blog"],
+      "required_queries": [
+        "Nozomi Networks Guardian Vantage release update OT security",
+        "Nozomi Networks research report ICS OT",
+        "Nozomi Networks AI OT security"
+      ],
+      "watch_for": ["Guardian", "Vantage", "исследования", "ИИ в OT", "партнерства", "CPS security"]
+    },
+    {
+      "id": "rostelecom_solar",
+      "tier": 1,
+      "name": "Ростелеком-Солар",
+      "vendor": "Ростелеком-Солар",
+      "market_scope": "ru",
+      "categories": ["КИИ", "АСУ ТП security", "SOC", "managed security services"],
+      "aliases": ["Ростелеком-Солар", "Solar", "Solar JSOC", "Солар АСУ ТП", "защита АСУ ТП Ростелеком-Солар"],
+      "official_sources": ["https://rt-solar.ru/", "https://rt-solar.ru/press-center/"],
+      "required_queries": [
+        "Ростелеком-Солар АСУ ТП КИИ релиз исследование",
+        "Solar JSOC АСУ ТП промышленная кибербезопасность",
+        "site:rt-solar.ru АСУ ТП КИИ кибербезопасность"
+      ],
+      "watch_for": ["российская КИИ-повестка", "SOC/JSOC", "сервисы защиты АСУ ТП", "отраслевые кейсы", "регуляторика"]
+    },
+    {
+      "id": "security_code",
+      "tier": 1,
+      "name": "Код Безопасности",
+      "vendor": "Код Безопасности",
+      "market_scope": "ru",
+      "categories": ["КИИ", "АСУ ТП security", "network security", "certified security products"],
+      "aliases": ["Код Безопасности", "Security Code", "Код Безопасности АСУ ТП", "СЗИ КИИ Код Безопасности"],
+      "official_sources": ["https://www.securitycode.ru/", "https://www.securitycode.ru/company/news/"],
+      "required_queries": [
+        "Код Безопасности АСУ ТП КИИ релиз обновление",
+        "Security Code industrial cybersecurity ICS",
+        "site:securitycode.ru АСУ ТП КИИ"
+      ],
+      "watch_for": ["сертифицированные СЗИ", "КИИ", "сетевые продукты", "АСУ ТП", "регуляторные изменения"]
+    },
+    {
+      "id": "infotecs",
+      "tier": 1,
+      "name": "InfoTeCS",
+      "vendor": "InfoTeCS",
+      "market_scope": "ru",
+      "categories": ["КИИ", "АСУ ТП security", "VPN", "secure remote access"],
+      "aliases": ["InfoTeCS", "ИнфоТеКС", "ViPNet", "InfoTeCS АСУ ТП", "ИнфоТеКС АСУ ТП"],
+      "official_sources": ["https://infotecs.ru/", "https://infotecs.ru/about/press-centr/"],
+      "required_queries": [
+        "InfoTeCS АСУ ТП КИИ ViPNet релиз",
+        "ИнфоТеКС АСУ ТП КИИ промышленная безопасность",
+        "site:infotecs.ru АСУ ТП КИИ ViPNet"
+      ],
+      "watch_for": ["защищенный удаленный доступ", "ViPNet", "КИИ", "АСУ ТП", "сертификация и регуляторика"]
+    },
+    {
+      "id": "armis",
+      "tier": 2,
+      "name": "Armis",
+      "vendor": "Armis",
+      "market_scope": "global",
+      "categories": ["asset intelligence", "OT visibility", "exposure management"],
+      "aliases": ["Armis", "Armis Centrix", "Armis OT"],
+      "official_sources": ["https://www.armis.com/", "https://www.armis.com/resources/"],
+      "required_queries": ["Armis OT security release update research", "Armis Centrix OT asset intelligence"],
+      "watch_for": ["asset intelligence", "OT visibility", "exposure management", "партнерства"]
+    },
+    {
+      "id": "forescout",
+      "tier": 2,
+      "name": "Forescout",
+      "vendor": "Forescout",
+      "market_scope": "global",
+      "categories": ["OT visibility", "asset intelligence", "NAC", "risk management"],
+      "aliases": ["Forescout", "Forescout eyeInspect", "Forescout OT"],
+      "official_sources": ["https://www.forescout.com/", "https://www.forescout.com/resources/"],
+      "required_queries": ["Forescout eyeInspect OT release update", "Forescout Vedere Labs ICS vulnerability"],
+      "watch_for": ["eyeInspect", "Vedere Labs", "asset visibility", "risk management"]
+    },
+    {
+      "id": "tenable_ot",
+      "tier": 2,
+      "name": "Tenable OT Security",
+      "vendor": "Tenable",
+      "market_scope": "global",
+      "categories": ["OT exposure management", "vulnerability management", "asset inventory"],
+      "aliases": ["Tenable OT", "Tenable OT Security", "Tenable One OT"],
+      "official_sources": ["https://www.tenable.com/", "https://www.tenable.com/blog"],
+      "required_queries": ["Tenable OT Security release update", "Tenable OT vulnerability management ICS"],
+      "watch_for": ["exposure management", "vulnerability management", "Tenable One", "OT risk"]
+    },
+    {
+      "id": "txone",
+      "tier": 2,
+      "name": "TXOne Networks",
+      "vendor": "TXOne Networks",
+      "market_scope": "global",
+      "categories": ["OT endpoint security", "industrial network defense", "zero trust OT"],
+      "aliases": ["TXOne", "TXOne Networks", "EdgeIPS", "StellarProtect"],
+      "official_sources": ["https://www.txone.com/", "https://www.txone.com/blog/"],
+      "required_queries": ["TXOne Networks release update OT security", "TXOne EdgeIPS StellarProtect industrial security"],
+      "watch_for": ["industrial endpoint", "EdgeIPS", "StellarProtect", "zero trust OT"]
+    },
+    {
+      "id": "microsoft_defender_iot",
+      "tier": 2,
+      "name": "Microsoft Defender for IoT",
+      "vendor": "Microsoft",
+      "market_scope": "global",
+      "categories": ["OT monitoring", "IoT security", "enterprise security integration"],
+      "aliases": ["Microsoft Defender for IoT", "Defender for IoT", "Azure Defender for IoT"],
+      "official_sources": ["https://learn.microsoft.com/azure/defender-for-iot/", "https://techcommunity.microsoft.com/"],
+      "required_queries": ["Microsoft Defender for IoT OT update", "Defender for IoT industrial security"],
+      "watch_for": ["интеграции Microsoft Security", "OT monitoring", "Azure", "enterprise SOC"]
+    },
+    {
+      "id": "fortinet_ot",
+      "tier": 3,
+      "name": "Fortinet OT Security",
+      "vendor": "Fortinet",
+      "market_scope": "global",
+      "categories": ["OT network security", "firewall", "segmentation", "secure networking"],
+      "aliases": ["Fortinet OT Security", "Fortinet OT", "FortiGate OT", "FortiGuard Labs OT"],
+      "official_sources": ["https://www.fortinet.com/solutions/industries/scada-industrial-control-systems", "https://www.fortinet.com/blog"],
+      "required_queries": ["Fortinet OT Security release update", "FortiGuard Labs ICS OT"],
+      "watch_for": ["сегментация", "firewall", "secure networking", "FortiGuard Labs"]
+    },
+    {
+      "id": "palo_alto_ot",
+      "tier": 3,
+      "name": "Palo Alto Networks OT Security",
+      "vendor": "Palo Alto Networks",
+      "market_scope": "global",
+      "categories": ["OT security", "network security", "industrial threat prevention"],
+      "aliases": ["Palo Alto OT Security", "Palo Alto Networks OT", "Unit 42 ICS"],
+      "official_sources": ["https://www.paloaltonetworks.com/", "https://unit42.paloaltonetworks.com/"],
+      "required_queries": ["Palo Alto Networks OT security update", "Unit 42 ICS OT threat research"],
+      "watch_for": ["Unit 42", "OT threat prevention", "network security", "industrial segmentation"]
+    },
+    {
+      "id": "cisco_industrial_security",
+      "tier": 3,
+      "name": "Cisco Industrial Security",
+      "vendor": "Cisco",
+      "market_scope": "global",
+      "categories": ["industrial network security", "segmentation", "visibility", "secure access"],
+      "aliases": ["Cisco Industrial Security", "Cisco Cyber Vision", "Cisco OT security"],
+      "official_sources": ["https://www.cisco.com/", "https://blogs.cisco.com/security"],
+      "required_queries": ["Cisco Cyber Vision OT security update", "Cisco Industrial Security release"],
+      "watch_for": ["Cisco Cyber Vision", "industrial networking", "segmentation", "secure access"]
+    }
+  ]
+}

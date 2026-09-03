@@ -10,6 +10,7 @@ from .catalog import Catalog
 from .config import get_env, load_dotenv
 from .openai_client import openai_competitive_brief, openai_generate, openai_news_brief
 from .pdf_export import markdown_to_pdf
+from .prompt_builder import load_competitor_landscape
 from .sources import scan_catalog, write_snapshots
 from .storage import database_status, init_database
 from .telegram_bot import get_recent_chats, run_telegram_bot, send_configured_test_message
@@ -30,6 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("competitor_id", help="Competitor id from the catalog.")
 
     subparsers.add_parser("competitors", help="List available competitors.")
+    subparsers.add_parser("competitor-landscape", help="List competitor landscape tiers.")
     subparsers.add_parser("sources", help="List configured source URLs.")
 
     scan = subparsers.add_parser("scan", help="Fetch configured source pages into a JSON snapshot.")
@@ -103,6 +105,19 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "competitors":
             for product in catalog.list_competitors():
                 print(f"{product.id}: {product.name} ({product.vendor})")
+            return 0
+
+        if args.command == "competitor-landscape":
+            landscape = load_competitor_landscape()
+            tiers = {item.get("tier"): item for item in landscape.get("tiers", [])}
+            for competitor in sorted(
+                landscape.get("competitors", []),
+                key=lambda item: (item.get("tier", 99), item.get("name", "")),
+            ):
+                tier = competitor.get("tier")
+                tier_name = tiers.get(tier, {}).get("name", "Без названия")
+                aliases = ", ".join(competitor.get("aliases", [])[:4])
+                print(f"Tier {tier} ({tier_name}): {competitor.get('name')} - {aliases}")
             return 0
 
         if args.command == "sources":
