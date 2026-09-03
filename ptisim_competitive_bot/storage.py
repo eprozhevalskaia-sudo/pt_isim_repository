@@ -30,23 +30,35 @@ CREATE TABLE IF NOT EXISTS report_runs (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS report_sources (
+CREATE TABLE IF NOT EXISTS intelligence_items (
     id BIGSERIAL PRIMARY KEY,
-    report_run_id BIGINT NOT NULL REFERENCES report_runs(id) ON DELETE CASCADE,
-    label TEXT NOT NULL,
-    url TEXT NOT NULL,
-    domain TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    UNIQUE (report_run_id, url)
-);
-
-CREATE TABLE IF NOT EXISTS source_registry (
-    url TEXT PRIMARY KEY,
-    label TEXT,
-    domain TEXT,
+    report_run_id BIGINT REFERENCES report_runs(id) ON DELETE SET NULL,
+    item_hash TEXT UNIQUE NOT NULL,
+    title TEXT NOT NULL,
+    summary TEXT,
+    published_date DATE,
+    event_date DATE,
+    source_name TEXT,
+    source_url TEXT,
+    source_domain TEXT,
+    signal_type TEXT,
+    status TEXT,
+    report_section TEXT,
+    significance INTEGER,
+    confidence TEXT,
+    included_in_report BOOLEAN NOT NULL DEFAULT FALSE,
+    inclusion_reason TEXT,
+    competitors JSONB NOT NULL DEFAULT '[]'::jsonb,
+    taxonomy_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+    industries JSONB NOT NULL DEFAULT '[]'::jsonb,
+    regions JSONB NOT NULL DEFAULT '[]'::jsonb,
+    topics JSONB NOT NULL DEFAULT '[]'::jsonb,
+    raw_payload JSONB NOT NULL DEFAULT '{}'::jsonb,
     first_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    seen_count INTEGER NOT NULL DEFAULT 1
+    seen_count INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 """
 
@@ -69,6 +81,12 @@ def _connect(database_url: str):
         raise RuntimeError("Install PostgreSQL support first: python -m pip install 'psycopg[binary]'") from exc
 
     return psycopg.connect(database_url, connect_timeout=15)
+
+
+def _jsonb(value):
+    from psycopg.types.json import Jsonb
+
+    return Jsonb(value)
 
 
 def init_database(database_url: str | None = None) -> None:
@@ -164,25 +182,47 @@ def save_report_run(
             report_run_id = int(cursor.fetchone()[0])
 
             for link in links:
+                item_hash = hashlib.sha256(link["url"].encode("utf-8")).hexdigest()
                 cursor.execute(
                     """
-                    INSERT INTO report_sources (report_run_id, label, url, domain)
-                    VALUES (%s, %s, %s, %s)
-                    ON CONFLICT (report_run_id, url) DO NOTHING
-                    """,
-                    (report_run_id, link["label"], link["url"], link["domain"]),
-                )
-                cursor.execute(
-                    """
-                    INSERT INTO source_registry (url, label, domain)
-                    VALUES (%s, %s, %s)
-                    ON CONFLICT (url) DO UPDATE SET
-                        label = COALESCE(EXCLUDED.label, source_registry.label),
-                        domain = COALESCE(EXCLUDED.domain, source_registry.domain),
+                    INSERT INTO intelligence_items (
+                        report_run_id,
+                        item_hash,
+                        title,
+                        source_name,
+                        source_url,
+                        source_domain,
+                        signal_type,
+                        status,
+                        included_in_report,
+                        inclusion_reason,
+                        raw_payload
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (item_hash) DO UPDATE SET
+                        report_run_id = EXCLUDED.report_run_id,
+                        title = EXCLUDED.title,
+                        source_name = EXCLUDED.source_name,
+                        source_url = EXCLUDED.source_url,
+                        source_domain = EXCLUDED.source_domain,
+                        included_in_report = TRUE,
                         last_seen_at = NOW(),
-                        seen_count = source_registry.seen_count + 1
+                        seen_count = intelligence_items.seen_count + 1,
+                        updated_at = NOW()
                     """,
-                    (link["url"], link["label"], link["domain"]),
+                    (
+                        report_run_id,
+                        item_hash,
+                        link["label"],
+                        link["label"],
+                        link["url"],
+                        link["domain"],
+                        "source_link",
+                        "included",
+                        True,
+                        "Ссылка была встроена в итоговый отчет.",
+                        _jsonb(link),
+                    ),
                 )
 
     return StoredReport(report_run_id=report_run_id, source_count=len(links))
@@ -204,8 +244,8 @@ def database_status(database_url: str | None = None, limit: int = 5) -> dict:
             cursor.execute(SCHEMA_SQL)
             cursor.execute("SELECT COUNT(*) FROM report_runs")
             report_count = int(cursor.fetchone()[0])
-            cursor.execute("SELECT COUNT(*) FROM source_registry")
-            source_count = int(cursor.fetchone()[0])
+            cursor.execute("SELECT COUNT(*) FROM intelligence_items")
+            item_count = int(cursor.fetchone()[0])
             cursor.execute(
                 """
                 SELECT id, period_start, period_end, generated_at, report_title, telegram_sent
@@ -227,4 +267,4 @@ def database_status(database_url: str | None = None, limit: int = 5) -> dict:
                 for row in cursor.fetchall()
             ]
 
-    return {"report_count": report_count, "source_count": source_count, "recent_runs": recent_runs}
+    return {"report_count": report_count, "intelligence_item_count": item_count, "recent_runs": recent_runs}
