@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from .catalog import Catalog
@@ -126,9 +126,14 @@ def build_competitive_prompt(catalog: Catalog, topic: str | None = None) -> str:
     )
 
 
-def build_news_prompt(catalog: Catalog, days: int = 7, topic: str | None = None) -> str:
+def build_report_period(days: int = 7) -> tuple[date, date]:
     today = datetime.now().date()
     period_start = today - timedelta(days=max(days - 1, 0))
+    return period_start, today
+
+
+def _build_news_template_values(catalog: Catalog, days: int = 7, topic: str | None = None) -> dict[str, str]:
+    period_start, today = build_report_period(days)
     competitors = catalog.list_competitors()
     competitor_names = ", ".join(f"{product.name} ({product.vendor})" for product in competitors)
     focus = topic or (
@@ -136,16 +141,44 @@ def build_news_prompt(catalog: Catalog, days: int = 7, topic: str | None = None)
         "на основе карты мониторинга OT/ICS security"
     )
 
+    return {
+        "FOCUS": focus,
+        "PERIOD_START": period_start.isoformat(),
+        "PERIOD_END": today.isoformat(),
+        "DAYS": str(days),
+        "PRODUCT_CONTEXT": build_product_context(catalog),
+        "LOCAL_COMPETITORS": competitor_names,
+        "COMPETITOR_LANDSCAPE": build_competitor_landscape_context(),
+        "MONITORING_TAXONOMY": build_taxonomy_context(),
+    }
+
+
+def build_news_candidate_prompt(catalog: Catalog, days: int = 7, topic: str | None = None) -> str:
+    return render_template(
+        load_template("weekly_news_candidates.md"),
+        _build_news_template_values(catalog, days=days, topic=topic),
+    )
+
+
+def build_news_report_prompt(
+    catalog: Catalog,
+    *,
+    vetted_candidates: str,
+    days: int = 7,
+    topic: str | None = None,
+) -> str:
+    values = _build_news_template_values(catalog, days=days, topic=topic)
+    values["VETTED_CANDIDATES"] = vetted_candidates
     return render_template(
         load_template("weekly_news.md"),
-        {
-            "FOCUS": focus,
-            "PERIOD_START": period_start.isoformat(),
-            "PERIOD_END": today.isoformat(),
-            "DAYS": str(days),
-            "PRODUCT_CONTEXT": build_product_context(catalog),
-            "LOCAL_COMPETITORS": competitor_names,
-            "COMPETITOR_LANDSCAPE": build_competitor_landscape_context(),
-            "MONITORING_TAXONOMY": build_taxonomy_context(),
-        },
+        values,
     )
+
+
+def build_news_prompt(catalog: Catalog, days: int = 7, topic: str | None = None) -> str:
+    values = _build_news_template_values(catalog, days=days, topic=topic)
+    values["VETTED_CANDIDATES"] = (
+        "Предварительный реестр не передан. Самостоятельно собери свежие материалы, "
+        "но строго соблюдай правила периода."
+    )
+    return render_template(load_template("weekly_news.md"), values)
