@@ -111,19 +111,23 @@ def run_weekly_analysis(
                 caption="Word-версия еженедельного обзора OT/ICS security",
             )
 
-    stored_report = save_report_run_if_configured(
-        markdown_path=report_path,
-        period_start=period_start,
-        period_end=period_end,
-        report_title="Еженедельный обзор OT/ICS security",
-        docx_path=docx_path,
-        pdf_path=pdf_path,
-        telegram_sent=send_telegram,
-    )
-    if stored_report:
-        print(
-            "Saved report to cloud database: "
-            f"report_run_id={stored_report.report_run_id}, sources={stored_report.source_count}"
+    try:
+        stored_report = save_report_run_if_configured(
+            markdown_path=report_path,
+            period_start=period_start,
+            period_end=period_end,
+            report_title="Еженедельный обзор OT/ICS security",
+            docx_path=docx_path,
+            pdf_path=pdf_path,
+            telegram_sent=send_telegram,
         )
+        if stored_report:
+            print(
+                "Saved report to cloud database: "
+                f"report_run_id={stored_report.report_run_id}, sources={stored_report.source_count}"
+            )
+    except Exception as exc:
+        # Cloud storage is supplementary: an unavailable database must not mark delivery as failed.
+        print(f"Warning: report was generated, but cloud database saving failed: {exc}")
 
     return report_path
